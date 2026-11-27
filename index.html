@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Game</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #ffe5ef;
+  font-family: Arial, sans-serif;
+  color: #d63384;
+}
+
+.box {
+  background: white;
+  width: 100%;
+  max-width: 390px;
+  padding: 30px 22px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px #d6338422;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 20px; line-height: 1.5; }
+p { color: #888; line-height: 1.6; }
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 14px;
+  background: #ff78aa;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.progress {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <div id="content">
+    <h1>Love Game</h1>
+    <p>Ada beberapa pertanyaan buat kamu. Jawab semuanya ya.</p>
+    <button onclick="startGame()">START GAME</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+{
+  q: "Kamu sayang aku ga?",
+  a: ["sayang", "sayang banget", "engga"]
+},
+{
+  q: "kamu pilih aku apa nadia omara",
+  a: ["pilih kamu lah", "nadia omara", "kito"]
+},
+{
+  q: "kalau misalnya aku jadi ikan kamu masih mau sama aku?",
+  a: ["gamau", "mau banget", "GAMAAAUUUU"]
+},
+{
+  q: "coba tebak minuman favorit aku",
+  a: ["TAROOOO", "TAROOO", "air putih"]
+},
+{
+  q: "aku pernah maraa maraa ga ke kamu",
+  a: [
+    "ga pernah dong sayangku cintaku",
+    "engga dong",
+    "ga pernah bangett"
+  ]
+}
+];
+
+let current = 0;
+
+function startGame() {
+  current = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+
+  let html = `
+    <div class="progress">
+      Pertanyaan ${current + 1} dari ${questions.length}
+    </div>
+    <h2>${q.q}</h2>
+    <div id="answers">
+  `;
+
+  q.a.forEach(answer => {
+    html += `<button onclick="nextQuestion()">${answer}</button>`;
+  });
+
+  html += `</div>`;
+
+  document.getElementById("content").innerHTML = html;
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("content").innerHTML = `
+      <h1>SELESAI!</h1>
+      <p>Makasih sudah menjawab semua pertanyaan.</p>
+      <h2>Love You!</h2>
+    `;
+  }
+}
+</script>
+</body>
+</html>
